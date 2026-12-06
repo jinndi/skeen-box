@@ -146,7 +146,7 @@ jobs:
       - name: Setup Go
         uses: actions/setup-go@v5
         with:
-          go-version: 1.27.4
+          go-version: ${{ contains(matrix.version, '-') && '1.27.4' || '1.26.11' }}
           cache: false
 
       - name: Cache Go modules
@@ -175,6 +175,10 @@ jobs:
           rm -f ~/cronet-go/naiveproxy/src/build/linux/sysroot_scripts/keyring.gpg
           cd ~/cronet-go
           GPG_TTY=/dev/null ./naiveproxy/src/build/linux/sysroot_scripts/generate_keyring.sh
+
+      - name: Patch OpenWrt toolchain download
+        if: matrix.naive && matrix.variant == 'musl'
+        run: git -C ~/cronet-go/naiveproxy apply < sing-box/.github/cronet_get_openwrt.patch
 
       - name: Download Chromium toolchain
         if: matrix.naive
