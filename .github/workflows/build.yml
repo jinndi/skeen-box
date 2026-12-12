@@ -119,7 +119,7 @@ jobs:
     name: Build ${{ matrix.version }} ${{ matrix.arch }}${{ matrix.naive && ' + Naive' || '' }}${{ matrix.upx && ' + UPX' || '' }} binary
     needs: [discover]
     if: needs.discover.outputs.has_versions == 'true'
-    runs-on: ubuntu-26.04
+    runs-on: ubuntu-latest
     permissions:
       contents: read
     env:
@@ -146,7 +146,7 @@ jobs:
       - name: Setup Go
         uses: actions/setup-go@v5
         with:
-          go-version: ${{ contains(matrix.version, '-') && '1.27.4' || '1.26.11' }}
+          go-version: ${{ contains(matrix.version, '-') && '1.27.5' || '1.26.11' }}
           cache: false
 
       - name: Cache Go modules
