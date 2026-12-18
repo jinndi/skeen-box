@@ -146,7 +146,7 @@ jobs:
       - name: Setup Go
         uses: actions/setup-go@v5
         with:
-          go-version: ${{ contains(matrix.version, '-') && '1.27.5' || '1.26.11' }}
+          go-version: ${{ contains(matrix.version, '-') && '1.27.5' || '1.26.12' }}
           cache: false
 
       - name: Cache Go modules
